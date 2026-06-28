@@ -16,6 +16,7 @@ import { getBlogPosts } from "@/lib/blog";
 import { getContent, type ContentItem } from "@/lib/content";
 import { formatDate, formatNumber } from "@/lib/format";
 import { site } from "@/lib/site";
+import { HomeHeroVideo } from "@/components/HomeHeroVideo";
 
 export const metadata: Metadata = {
   title: "首页",
@@ -368,26 +369,8 @@ export default function Home() {
 
   return (
     <div className="home-with-hero-nav">
-      <section className="relative isolate h-[58svh] min-h-[500px] max-h-[720px] overflow-hidden bg-zinc-950 pt-16 text-white">
-        <div className="absolute inset-0">
-          {heroSlides.map((slide, index) => (
-            <video
-              key={slide.src}
-              aria-label={slide.label}
-              className="home-cover-slide absolute inset-0 h-full w-full object-cover"
-              style={{
-                animationDelay: `${index * 4 - 1}s`,
-              }}
-              autoPlay
-              loop
-              muted
-              playsInline
-              preload={index === 0 ? "auto" : "metadata"}
-            >
-              <source src={slide.src} type="video/mp4" />
-            </video>
-          ))}
-        </div>
+      <section className="relative isolate h-[66svh] min-h-[580px] max-h-[820px] overflow-hidden bg-zinc-950 pt-16 text-white">
+        <HomeHeroVideo slides={heroSlides} />
 
         <div className="absolute inset-0 bg-zinc-950/32" />
         <div className="absolute inset-x-0 bottom-0 h-72 bg-gradient-to-t from-zinc-950/72 via-zinc-950/32 to-transparent" />
