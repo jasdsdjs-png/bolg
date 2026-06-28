@@ -1,26 +1,205 @@
 @import "tailwindcss";
+@plugin "@tailwindcss/typography";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
+@custom-variant dark (&:where(.dark, .dark *));
 
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
   --font-sans: var(--font-geist-sans);
   --font-mono: var(--font-geist-mono);
+  --color-coral-50: #fff1ed;
+  --color-coral-200: #ffc5b8;
+  --color-coral-300: #ff9f8d;
+  --color-coral-700: #c2412d;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+* {
+  box-sizing: border-box;
+}
+
+html {
+  background: #f8faf7;
+}
+
+html.dark {
+  background: #090b10;
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: var(--font-geist-sans), Arial, Helvetica, sans-serif;
+}
+
+body:has(.home-with-hero-nav) .site-header {
+  position: absolute;
+  inset: 0 0 auto 0;
+  border-bottom-color: rgba(255, 255, 255, 0.1);
+  background: transparent;
+  backdrop-filter: none;
+  color: white;
+}
+
+body:has(.home-with-hero-nav) .site-brand,
+body:has(.home-with-hero-nav) .site-nav-link {
+  color: rgba(255, 255, 255, 0.92);
+  text-shadow: 0 2px 12px rgba(0, 0, 0, 0.42);
+}
+
+body:has(.home-with-hero-nav) .site-brand-icon {
+  background: rgba(0, 0, 0, 0.18);
+  color: white;
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.2), 0 8px 22px rgba(0, 0, 0, 0.18);
+  backdrop-filter: none;
+}
+
+body:has(.home-with-hero-nav) .site-nav-link:hover {
+  background: rgba(0, 0, 0, 0.14);
+  color: white;
+}
+
+body:has(.home-with-hero-nav) .site-header button {
+  border-color: rgba(255, 255, 255, 0.22);
+  background: rgba(0, 0, 0, 0.12);
+  color: white;
+  backdrop-filter: none;
+}
+
+body:has(.home-with-hero-nav) .site-header button:hover {
+  border-color: rgba(255, 255, 255, 0.42);
+  color: white;
+}
+
+::selection {
+  background: #99f6e4;
+  color: #111827;
+}
+
+.prose :where(pre code):not(:where([class~="not-prose"] *)) {
+  background: transparent;
+  color: inherit;
+  padding: 0;
+}
+
+.prose :where(code):not(:where([class~="not-prose"] *))::before,
+.prose :where(code):not(:where([class~="not-prose"] *))::after {
+  content: none;
+}
+
+.bg-grid {
+  background-image:
+    linear-gradient(to right, rgba(24, 24, 27, 0.08) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(24, 24, 27, 0.08) 1px, transparent 1px);
+  background-size: 42px 42px;
+}
+
+.dark .bg-grid {
+  background-image:
+    linear-gradient(to right, rgba(255, 255, 255, 0.08) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(255, 255, 255, 0.08) 1px, transparent 1px);
+}
+
+@keyframes home-scan {
+  0% {
+    transform: translateX(-55%);
+  }
+
+  100% {
+    transform: translateX(55%);
+  }
+}
+
+.animate-home-scan {
+  animation: home-scan 7s ease-in-out infinite alternate;
+}
+
+@keyframes home-hero-slide {
+  0%,
+  28% {
+    opacity: 1;
+    transform: scale(1);
+  }
+
+  34%,
+  94% {
+    opacity: 0;
+    transform: scale(1.045);
+  }
+
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+.home-hero-slide {
+  animation: home-hero-slide 12s ease-in-out infinite;
+  opacity: 0;
+}
+
+@keyframes home-cover-slide {
+  0% {
+    opacity: 0;
+    transform: scale(1.045);
+  }
+
+  7%,
+  25% {
+    opacity: 1;
+    transform: scale(1.015);
+  }
+
+  34%,
+  100% {
+    opacity: 0;
+    transform: scale(1.07);
+  }
+}
+
+.home-cover-slide {
+  animation: home-cover-slide 16s cubic-bezier(0.45, 0, 0.2, 1) infinite both;
+  opacity: 0;
+  will-change: opacity, transform;
+}
+
+.home-cover-slide:first-child {
+  opacity: 1;
+}
+
+@keyframes home-cover-wave {
+  0% {
+    transform: translate3d(-90px, 0, 0);
+  }
+
+  100% {
+    transform: translate3d(85px, 0, 0);
+  }
+}
+
+.home-cover-waves {
+  fill: currentColor;
+  transform: translateZ(0);
+  backface-visibility: hidden;
+}
+
+.home-cover-waves use {
+  animation: home-cover-wave 25s cubic-bezier(0.5, 0.5, 0.45, 0.5) infinite;
+  filter: drop-shadow(0 -10px 22px rgba(255, 255, 255, 0.12));
+  opacity: 0.25;
+  will-change: transform;
+}
+
+.home-cover-waves use:nth-child(2) {
+  animation-delay: -3s;
+  animation-duration: 10s;
+  opacity: 0.5;
+}
+
+.home-cover-waves use:nth-child(3) {
+  animation-delay: -4s;
+  animation-duration: 13s;
+  opacity: 0.65;
+}
+
+.home-cover-waves use:nth-child(4) {
+  animation-delay: -5s;
+  animation-duration: 20s;
+  opacity: 0.92;
 }

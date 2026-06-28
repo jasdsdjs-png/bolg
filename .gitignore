@@ -39,3 +39,11 @@ yarn-error.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+
+# local dev server logs
+dev-server*.log
+.codex-dev-server*.log
+
+# local sqlite database
+data/*.sqlite
+data/*.sqlite-*
